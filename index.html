@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#09090f" />
+  <meta name="description" content="Riff Orbit: visualizzatore di polimetria e poliritmi per riff metal, djent e progressive." />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+  <title>Riff Orbit — Polymeter Visualizer</title>
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <div class="heroText">
+        <p class="eyebrow">Polymeter Visualizer for Metal / Djent / Prog</p>
+        <h1>Riff Orbit</h1>
+        <p class="subtitle">Visualizza pattern tipo <strong>4+5+6+3</strong> sopra il 4/4, senti gli accenti, guarda quando il riff torna sul battere.</p>
+        <div class="actions">
+          <a href="#app" class="btn primary">Apri l’app</a>
+          <button id="installBtn" class="btn ghost" hidden>Installa</button>
+        </div>
+      </div>
+      <div class="heroCard">
+        <canvas id="heroCanvas" width="420" height="420" aria-label="Anteprima visualizer"></canvas>
+      </div>
+    </section>
+
+    <section id="app" class="appGrid">
+      <aside class="panel controls">
+        <h2>Pattern</h2>
+        <label>Gruppi riff
+          <input id="patternInput" value="4+5+6+3" inputmode="text" autocomplete="off" />
+        </label>
+        <div class="row">
+          <label>Base battuta
+            <select id="barInput">
+              <option value="16" selected>4/4 = 16 sedicesimi</option>
+              <option value="12">3/4 = 12 sedicesimi</option>
+              <option value="20">5/4 = 20 sedicesimi</option>
+              <option value="24">6/4 = 24 sedicesimi</option>
+            </select>
+          </label>
+          <label>BPM
+            <input id="bpmInput" type="number" min="40" max="260" value="120" />
+          </label>
+        </div>
+        <div class="row">
+          <button id="playBtn" class="btn primary">Play</button>
+          <button id="stepBtn" class="btn ghost">Step</button>
+          <button id="resetBtn" class="btn ghost">Reset</button>
+        </div>
+        <div class="toggles">
+          <label><input id="soundBar" type="checkbox" checked /> Click 4/4</label>
+          <label><input id="soundRiff" type="checkbox" checked /> Click riff</label>
+          <label><input id="showNumbers" type="checkbox" checked /> Numeri step</label>
+        </div>
+
+        <h2>Preset</h2>
+        <div class="presetGrid">
+          <button data-preset="3+3+2">3+3+2</button>
+          <button data-preset="4+5+6+3">4+5+6+3</button>
+          <button data-preset="5+5+5+3">5+5+5+3</button>
+          <button data-preset="7+7+2">7+7+2</button>
+          <button data-preset="9+9+5">9+9+5</button>
+          <button data-preset="11+11+10">11+11+10</button>
+        </div>
+      </aside>
+
+      <section class="visual panel">
+        <div class="visualHeader">
+          <div>
+            <h2>Orbit</h2>
+            <p id="summary">—</p>
+          </div>
+          <div class="meter" id="stepReadout">0</div>
+        </div>
+        <canvas id="orbitCanvas" width="820" height="820" aria-label="Polymeter visualizer"></canvas>
+        <p class="hint">Suggerimento: prova pattern dispari o lunghi, tipo <code>23</code>, <code>4+4+5+7</code>, <code>5+5+5+3</code>.</p>
+      </section>
+    </section>
+
+    <section class="features">
+      <article><h3>Per riff, non per solfeggio</h3><p>Pensi in sedicesimi, accenti e loop che slittano sul 4/4.</p></article>
+      <article><h3>Vedi il ritorno</h3><p>La app calcola dopo quanti sedicesimi il pattern si riallinea alla battuta.</p></article>
+      <article><h3>Installabile</h3><p>È una PWA: messa online, da iPhone puoi aggiungerla alla Home.</p></article>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
